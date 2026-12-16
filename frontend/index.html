@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VacinaFácil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>VacinaFácil</h1>
+      <p>Controle de vacinação em campanha</p>
+    </div>
+    <div class="contador">
+      <strong id="total">–</strong>
+      <span>doses aplicadas</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="cartao">
+      <h2 id="titulo-form">Nova aplicação</h2>
+      <form id="formulario" novalidate>
+        <label class="largo">Nome completo do paciente
+          <input name="pacienteNome" maxlength="120" autocomplete="off">
+        </label>
+        <label>CPF ou Cartão SUS
+          <input name="pacienteDocumento" maxlength="20" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Vacina
+          <input name="vacinaNome" maxlength="80" list="vacinas" autocomplete="off">
+          <datalist id="vacinas">
+            <option value="Gripe"><option value="COVID-19"><option value="Tétano"><option value="Hepatite B">
+          </datalist>
+        </label>
+        <label>Dose
+          <select name="dose">
+            <option value="">Selecione</option>
+            <option>1ª dose</option>
+            <option>2ª dose</option>
+            <option>Reforço</option>
+          </select>
+        </label>
+        <label>Data da aplicação
+          <input name="dataAplicacao" type="date">
+        </label>
+        <div id="mensagem" class="largo" role="alert" hidden></div>
+        <div class="acoes largo">
+          <button type="submit" id="salvar">Cadastrar</button>
+          <button type="button" id="cancelar" class="secundario" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <h2>Aplicações registradas</h2>
+      <input id="busca" type="search" placeholder="Buscar por paciente ou vacina" aria-label="Buscar">
+
+      <!-- Os 3 estados da listagem: carregando, vazia e erro -->
+      <p id="carregando" class="estado">Carregando...</p>
+      <p id="vazio" class="estado" hidden></p>
+      <div id="erro" class="estado erro" hidden>
+        <p id="erro-texto"></p>
+        <button type="button" id="tentar">Tentar novamente</button>
+      </div>
+
+      <div id="tabela" class="rolagem" hidden>
+        <table>
+          <thead>
+            <tr><th>Paciente</th><th>Documento</th><th>Vacina</th><th>Dose</th><th>Data</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
